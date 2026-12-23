@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://genrefinder.online/sitemap.xml
