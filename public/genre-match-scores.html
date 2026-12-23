@@ -1,1 +1,62 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to read mixed music genre scores</title><link rel="canonical" href="https://genrefinder.online/genre-match-scores"><meta name="description" content="Imagine a track returns 42% rock, 36% metal and 12% blues. The remaining 10% is shared by seven hidden categories. Try the first two as playlist tags. Thes"><style>body{background:#f8f9f1;color:#102c25;margin:6vh auto;max-width:740px;padding:0 6%;font:18px/1.65 Arial;overflow-wrap:anywhere}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;line-height:1.03}h2{line-height:1.2;margin-top:40px}a{color:#237354}main>a{display:inline-block;background:#102c25;color:white;padding:12px 23px;border-radius:36px;text-decoration:none}aside{border-top:1px solid #ccd8cd;margin-top:44px!important}</style><a href="./">← music genre finder</a><main><h1>How to read mixed music genre scores</h1><h2>Read the spread</h2><p>Imagine a track returns 42% rock, 36% metal and 12% blues. The remaining 10% is shared by seven hidden categories. Try the first two as playlist tags. These numbers are model weights, not proportions of the song.</p><h2>Compare two sections</h2><p>Export a verse and chorus separately, each at least three seconds long. Run both through the finder. If the strongest label changes, listen for differences in distortion, percussion and instrument density.</p><h2>Know when to ignore a match</h2><p>The model only knows ten categories. A house track might share rhythmic features with disco, but a strong disco score cannot rule out house. Check genre-specific references before publishing metadata.</p><a href="./">Try the tool →</a></main><aside style="max-width:960px;margin:auto;padding:28px 5%;font:16px/1.55 Arial"><b>Practical guides</b><a style="display:block;padding:8px;color:inherit" href="./mp3-genre-finder">How to find the genre of an MP3 →</a><a style="display:block;padding:8px;color:inherit" href="./genre-match-scores">How to read mixed music genre scores →</a></aside></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to read mixed music genre scores</title><link rel="canonical" href="https://genrefinder.online/genre-match-scores"><meta name="description" content="Imagine a track returns 42% rock, 36% metal and 12% blues. The remaining 10% is shared by seven hidden categories. Try the first two as playlist tags. Thes"><style>body{background:#f8f9f1;color:#102c25;margin:6vh auto;max-width:740px;padding:0 6%;font:18px/1.65 Arial;overflow-wrap:anywhere}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;line-height:1.03}h2{line-height:1.2;margin-top:40px}a{color:#237354}main>a{display:inline-block;background:#102c25;color:white;padding:12px 23px;border-radius:36px;text-decoration:none}aside{border-top:1px solid #ccd8cd;margin-top:44px!important}</style><a href="./">← music genre finder</a><main><h1>How to read mixed music genre scores</h1><h2>Read the spread</h2><p>Imagine a track returns 42% rock, 36% metal and 12% blues. The remaining 10% is shared by seven hidden categories. Try the first two as playlist tags. These numbers are model weights, not proportions of the song.</p><h2>Compare two sections</h2><p>Export a verse and chorus separately, each at least three seconds long. Run both through the finder. If the strongest label changes, listen for differences in distortion, percussion and instrument density.</p><h2>Know when to ignore a match</h2><p>The model only knows ten categories. A house track might share rhythmic features with disco, but a strong disco score cannot rule out house. Check genre-specific references before publishing metadata.</p><a href="./">Try the tool →</a></main><aside style="max-width:960px;margin:auto;padding:28px 5%;font:16px/1.55 Arial"><b>Practical guides</b><a style="display:block;padding:8px;color:inherit" href="./mp3-genre-finder">How to find the genre of an MP3 →</a><a style="display:block;padding:8px;color:inherit" href="./genre-match-scores">How to read mixed music genre scores →</a></aside><script>
+/* Shipsite measurement: Plausible, Google Analytics 4, Microsoft Clarity and the site_events client.
+   Vendor tags load on the production host only; site_events POSTs to /api/_site/events on production and preview.
+   DNT/GPC decline stops load and send. Aggregate mode: no sid, nothing stored in the browser. */
+(function(){
+"use strict";
+if(window.__shipsite)return;
+var n=navigator;
+if(n.doNotTrack==="1"||window.doNotTrack==="1"||n.globalPrivacyControl===true)return;
+var host=location.hostname,prod=host==="genrefinder.online"||host==="www.genrefinder.online";
+var probe=n.webdriver===true,path=location.pathname||"/";
+window.__shipsiteEvents=window.__shipsiteEvents||[];
+window.__shipsite={prod:prod,track:function(name,props){track(name,props)}};
+function load(src,attrs){var s=document.createElement("script");s.async=true;s.src=src;if(attrs)for(var k in attrs)s.setAttribute(k,attrs[k]);document.head.appendChild(s)}
+if(prod&&!window.__shipsiteGA4){
+ window.__shipsiteGA4=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ gtag("js",new Date());
+ gtag("config","G-X4EPMRZSPP",{send_page_view:false});
+ load("https://www.googletagmanager.com/gtag/js?id=G-X4EPMRZSPP");
+}
+if(prod)load("https://plausible.shipsolo.io/js/script.js",{"data-domain":"genrefinder.online"});
+if(prod){
+ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+ load("https://www.clarity.ms/tag/zwdhshs4f1");
+}
+function track(name,props){
+ try{
+  var p=props||{};
+  if(probe)p.probe=1;
+  window.__shipsiteEvents.push({name:name,path:path,at:new Date().toISOString()});
+  if(prod){
+   if(window.gtag)try{if(name==="page_view")gtag("event","page_view",{page_location:location.origin+path,page_title:(document.title||"").slice(0,80)});else gtag("event",name,p)}catch(e){}
+   if(window.plausible)try{if(name!=="page_view")plausible(name,{props:p})}catch(e){}
+   if(window.clarity)try{clarity("event",name);clarity("set","funnel_step",name)}catch(e){}
+  }
+  var body=JSON.stringify({name:name,path:path,props:p,sid:""});
+  try{if(n.sendBeacon("/api/_site/events",new Blob([body],{type:"application/json"})))return}catch(e){}
+  try{fetch("/api/_site/events",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:body})}catch(e){}
+ }catch(e){}
+}
+function entrance(){
+ var p={};
+ try{
+  var nav=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;
+  var reload=nav&&nav.type==="reload";
+  var ref="";
+  if(document.referrer)try{ref=new URL(document.referrer).hostname}catch(e){}
+  if(ref&&ref!==host)p.referrer=ref;
+  if((!ref||ref!==host)&&!reload)p.entrance=true;
+  var q=new URLSearchParams(location.search);
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){var v=q.get(k);if(v&&/^[A-Za-z0-9_.:-]{1,40}$/.test(v))p[k]=v});
+ }catch(e){}
+ return p;
+}
+track("page_view",entrance());
+document.addEventListener("click",function(e){
+ try{var t=e.target,a=t&&t.closest?t.closest("a[download],[data-shipsite-export]"):null;if(a)track("export",{})}catch(err){}
+},true);
+})();
+</script></html>
