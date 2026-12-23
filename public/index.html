@@ -5,6 +5,68 @@
 <link rel="canonical" href="https://genrefinder.online/">
 <meta name="description" content="Drop an MP3, WAV or M4A and get the three closest music genres, analysed on your device. No sign-up, no upload, no guessing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23102c25'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c3f878'/%3E%3C/svg%3E">
+<script>
+/* Shipsite measurement: Plausible, Google Analytics 4, Microsoft Clarity and the site_events client.
+   Vendor tags load on the production host only; site_events POSTs to /api/_site/events on production and preview.
+   DNT/GPC decline stops load and send. Aggregate mode: no sid, nothing stored in the browser. */
+(function(){
+"use strict";
+if(window.__shipsite)return;
+var n=navigator;
+if(n.doNotTrack==="1"||window.doNotTrack==="1"||n.globalPrivacyControl===true)return;
+var host=location.hostname,prod=host==="genrefinder.online"||host==="www.genrefinder.online";
+var probe=n.webdriver===true,path=location.pathname||"/";
+window.__shipsiteEvents=window.__shipsiteEvents||[];
+window.__shipsite={prod:prod,track:function(name,props){track(name,props)}};
+function load(src,attrs){var s=document.createElement("script");s.async=true;s.src=src;if(attrs)for(var k in attrs)s.setAttribute(k,attrs[k]);document.head.appendChild(s)}
+if(prod&&!window.__shipsiteGA4){
+ window.__shipsiteGA4=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ gtag("js",new Date());
+ gtag("config","G-X4EPMRZSPP",{send_page_view:false});
+ load("https://www.googletagmanager.com/gtag/js?id=G-X4EPMRZSPP");
+}
+if(prod)load("https://plausible.shipsolo.io/js/script.js",{"data-domain":"genrefinder.online"});
+if(prod){
+ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+ load("https://www.clarity.ms/tag/zwdhshs4f1");
+}
+function track(name,props){
+ try{
+  var p=props||{};
+  if(probe)p.probe=1;
+  window.__shipsiteEvents.push({name:name,path:path,at:new Date().toISOString()});
+  if(prod){
+   if(window.gtag)try{if(name==="page_view")gtag("event","page_view",{page_location:location.origin+path,page_title:(document.title||"").slice(0,80)});else gtag("event",name,p)}catch(e){}
+   if(window.plausible)try{if(name!=="page_view")plausible(name,{props:p})}catch(e){}
+   if(window.clarity)try{clarity("event",name);clarity("set","funnel_step",name)}catch(e){}
+  }
+  var body=JSON.stringify({name:name,path:path,props:p,sid:""});
+  try{if(n.sendBeacon("/api/_site/events",new Blob([body],{type:"application/json"})))return}catch(e){}
+  try{fetch("/api/_site/events",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:body})}catch(e){}
+ }catch(e){}
+}
+function entrance(){
+ var p={};
+ try{
+  var nav=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;
+  var reload=nav&&nav.type==="reload";
+  var ref="";
+  if(document.referrer)try{ref=new URL(document.referrer).hostname}catch(e){}
+  if(ref&&ref!==host)p.referrer=ref;
+  if((!ref||ref!==host)&&!reload)p.entrance=true;
+  var q=new URLSearchParams(location.search);
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){var v=q.get(k);if(v&&/^[A-Za-z0-9_.:-]{1,40}$/.test(v))p[k]=v});
+ }catch(e){}
+ return p;
+}
+track("page_view",entrance());
+document.addEventListener("click",function(e){
+ try{var t=e.target,a=t&&t.closest?t.closest("a[download],[data-shipsite-export]"):null;if(a)track("export",{})}catch(err){}
+},true);
+})();
+</script>
 <style>
 :root{--ink:#102c25;--mint:#c3f878;--deep:#237354;--paper:#f8f9f1; --line:color-mix(in srgb,var(--ink) 17%,transparent)}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,"Microsoft Yahei",sans-serif}button,a{color:inherit;cursor:pointer}button{font:inherit;border:0;background:none;padding:0;font-weight:700}a{text-decoration:none}a:hover,summary:hover,#demo:hover{color:var(--deep);text-decoration:underline}svg{vertical-align:middle}header,main,footer{width:min(1160px,90%);margin:auto}header,footer,nav,.logo,.row,.hero,.cta,.eyebrow,.song{display:flex;align-items:center}header,footer,.hero,.song{justify-content:space-between}header{height:86px;border-bottom:1px solid var(--line)}nav{gap:32px;font-size:14px;font-weight:600}.logo{font-size:25px;font-weight:800;letter-spacing:-1.2px;gap:10px}.logo svg{background:var(--ink);border-radius:50%;color:var(--mint);padding:6px}.hero{min-height:620px;padding:65px 0 80px;gap:3%}.copy{width:51%;max-width:575px;z-index:2}.eyebrow,.meta,.serial{font:700 12px/1.4 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase}.eyebrow{gap:9px;color:var(--deep)}.eyebrow:before{content:'';width:9px;height:9px;background:var(--deep);border-radius:50%}h1{font-size:clamp(64px,7.25vw,96px);line-height:.95;letter-spacing:-.075em;margin:22px 0;font-weight:750}h1 span{color:var(--deep)}:lang(zh-CN) h1{letter-spacing:-.045em}p{margin:0;color:color-mix(in srgb,var(--ink) 78%,transparent)}.lead{font-size:19px;max-width:455px;line-height:1.55;margin:0 0 28px}.row{gap:26px;flex-wrap:wrap}.cta{gap:11px;border-radius:40px;padding:17px 28px;font-size:17px;background:var(--ink);color:var(--paper);justify-content:center;transition:transform .15s}.cta:hover{transform:translateY(-2px);background:var(--deep)}.cta svg{color:var(--mint)}#demo{display:flex;gap:9px;align-items:center;font-size:15px}small{display:block;color:var(--deep);font-size:13px;margin-top:16px}#error{color:#a22a10;font-size:15px;margin-top:10px}#error:empty{display:none}
@@ -237,4 +299,46 @@ window.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('drag'
 window.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');listen(e.dataTransfer.files[0])}
 
 
-</script><aside style="max-width:960px;margin:auto;padding:28px 5%;font:16px/1.55 Arial"><b>Practical guides</b><a style="display:block;padding:8px;color:inherit" href="./how-to-find-the-genre-of-an-mp3.html">how to find the genre of an mp3</a><a style="display:block;padding:8px;color:inherit" href="./genre-match-scores">How to read mixed music genre scores →</a></aside></body></html>
+</script>
+<script>
+/* Tool funnel via window.__shipsite.track: task_start, task_complete, task_error, export, tool_job — each once per occurrence, never on page load. */
+(function(){
+"use strict";
+var S=window.__shipsite,listen0=window.listen;
+if(!S||typeof listen0!=="function")return;
+var track=S.track;
+var player=document.getElementById("player"),errorEl=document.getElementById("error"),resultEl=document.getElementById("result");
+var reasons={"Choose a file under 25 MB.":"too_large","Choose an MP3, WAV or M4A file.":"unsupported_format","Cannot decode this file. Try a valid MP3 or PCM WAV.":"unsupported_format","Choose a clip at least 3 seconds long.":"too_short","No audible signal. Choose a louder recording.":"no_signal"};
+var job=null,lastFile=null;
+function ext(f){var m=/\.([a-z0-9]+)$/i.exec(f&&f.name||"");return m?m[1].toLowerCase():""}
+function jobProps(outcome){var p={outcome:outcome,lane:"device",ms:Date.now()-job.t0},f=ext(job.file);if(f)p.fmt=f;if(job.dur_s)p.dur_s=job.dur_s;return p}
+function sendJob(next){if(!job||!job.props||job.reported)return;var q={next:next},k;for(k in job.props)q[k]=job.props[k];job.reported=true;track("tool_job",q)}
+function settle(outcome,reason){if(!job||job.settled)return;job.settled=true;job.props=jobProps(outcome);if(reason)job.props.reason=reason}
+window.listen=function(file){
+ if(!file)return listen0(file);
+ try{
+  if(job&&job.settled&&!job.reported)sendJob(lastFile&&file.name===lastFile.name&&file.size===lastFile.size?"retry":"another");
+  lastFile=file;
+  job={file:file,t0:Date.now(),dur_s:0};
+  track("task_start",{});
+ }catch(e){}
+ var run=listen0(file);
+ if(run&&run.then)run.then(function(){
+  try{
+   var err=(errorEl&&errorEl.textContent)||"";
+   if(err){var reason=reasons[err]||"provider_error";settle("error",reason);track("task_error",{reason:reason})}
+   else if(resultEl&&resultEl.childElementCount){settle("ok");track("task_complete",{})}
+  }catch(e){}
+ },function(){
+  try{settle("error","provider_error");track("task_error",{reason:"provider_error"})}catch(e){}
+ });
+ return run;
+};
+if(player){
+ player.addEventListener("loadedmetadata",function(){try{if(job&&!job.dur_s&&isFinite(player.duration)&&player.duration>0)job.dur_s=Math.round(player.duration)}catch(e){}});
+ player.addEventListener("play",function(){try{if(job&&job.settled)sendJob("play")}catch(e){}});
+}
+addEventListener("pagehide",function(){try{if(!job)return;if(!job.settled)settle("stopped");sendJob("leave")}catch(e){}});
+})();
+</script>
+<aside style="max-width:960px;margin:auto;padding:28px 5%;font:16px/1.55 Arial"><b>Practical guides</b><a style="display:block;padding:8px;color:inherit" href="./how-to-find-the-genre-of-an-mp3.html">how to find the genre of an mp3</a><a style="display:block;padding:8px;color:inherit" href="./genre-match-scores">How to read mixed music genre scores →</a></aside></body></html>
