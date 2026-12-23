@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS shipsite_events (
   id TEXT PRIMARY KEY CHECK (
     length(id) = 20
     AND id LIKE 'evt_%'
-    AND id GLOB 'evt-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+    AND id GLOB 'evt_[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
   ),
   name TEXT NOT NULL,
   path TEXT NOT NULL,
