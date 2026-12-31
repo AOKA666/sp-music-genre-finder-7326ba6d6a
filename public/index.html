@@ -6,6 +6,26 @@
 <meta name="description" content="Drop an MP3, WAV or M4A and get the three closest music genres, analysed on your device. No sign-up, no upload, no guessing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23102c25'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c3f878'/%3E%3C/svg%3E">
 <script>
+/* Shipsite measurement: Google Tag Manager container GTM-KHC9NNFF.
+   Loads on the production hosts only, after the same DNT/GPC decline check as the other
+   vendors; the container id stays hardcoded here because no settings request exists. */
+(function(){
+"use strict";
+if(window.__shipsiteGTM)return;
+var n=navigator;
+if(n.doNotTrack==="1"||window.doNotTrack==="1"||n.globalPrivacyControl===true)return;
+var host=location.hostname,prod=host==="genrefinder.online"||host==="www.genrefinder.online";
+if(!prod)return;
+window.__shipsiteGTM=true;
+window.dataLayer=window.dataLayer||[];
+window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+var first=document.getElementsByTagName('script')[0]||document.head||document.documentElement,s=document.createElement('script');
+s.async=true;
+s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KHC9NNFF';
+first.parentNode.insertBefore(s,first);
+})();
+</script>
+<script>
 /* Shipsite measurement: Plausible, Google Analytics 4, Microsoft Clarity and the site_events client.
    Vendor tags load on the production host only; site_events POSTs to /api/_site/events on production and preview.
    DNT/GPC decline stops load and send. Aggregate mode: no sid, nothing stored in the browser. */
